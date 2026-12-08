@@ -6,13 +6,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-if [ "${UNIVERSAL:-0}" = 1 ]; then
-    swift build -c release --arch arm64 --arch x86_64
-    BINARY=.build/apple/Products/Release/MacBluetoothProxy
-else
-    swift build -c release
-    BINARY=.build/release/MacBluetoothProxy
-fi
+ARCHS=()
+if [ "${UNIVERSAL:-0}" = 1 ]; then ARCHS=(--arch arm64 --arch x86_64); fi
+swift build -c release ${ARCHS[@]+"${ARCHS[@]}"}
+BINARY="$(swift build -c release ${ARCHS[@]+"${ARCHS[@]}"} --show-bin-path)/MacBluetoothProxy"
 
 APP=build/MacBluetoothProxy.app
 rm -rf "$APP"

@@ -18,6 +18,14 @@ No dependencies beyond the macOS SDK.
 
 ## Install
 
+Download the disk image from the
+[latest release](https://github.com/MohammadAG/hass-macos-bluetooth-proxy/releases/latest), open it
+and drag the app to Applications. Open the app, allow Bluetooth access when macOS asks, and choose
+**Start at Login** from its menu bar item. The release is signed and notarized, and runs on Apple
+silicon and Intel Macs with macOS 13 or later.
+
+Or build it from source:
+
 ```bash
 ./install.sh
 ```
@@ -119,12 +127,10 @@ from a terminal and is enough to test the API with `aioesphomeapi`:
 ### Releases
 
 `./release.sh` builds a universal app, signs it with a Developer ID certificate and the hardened
-runtime, notarizes it and writes `build/MacBluetoothProxy-<version>.zip`. It needs a "Developer ID
+runtime, notarizes it and packs it into a signed, notarized disk image,
+`build/MacBluetoothProxy-<version>.dmg`. It needs a "Developer ID
 Application" certificate in the keychain and notarization credentials saved once with
 `xcrun notarytool store-credentials MacBluetoothProxy`.
-
-A downloaded release is run by moving the app to `/Applications`, opening it and choosing
-**Start at Login** from its menu.
 
 Source layout (`Sources/MacBluetoothProxy`):
 
