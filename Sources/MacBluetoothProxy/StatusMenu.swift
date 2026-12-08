@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 
 /// What the menu shows; read from the proxy's queue.
 struct ProxyStatus {
@@ -102,6 +103,10 @@ final class StatusMenu: NSObject, NSApplicationDelegate, NSMenuDelegate {
         action("Open Log", #selector(openLog))
 
         menu.addItem(.separator())
+        // A source install starts through its own LaunchAgent, so the login item is not offered.
+        if !FileManager.default.fileExists(atPath: StatusMenu.launchAgentURL.path) {
+            action("Start at Login", #selector(toggleLoginItem), checked: SMAppService.mainApp.status == .enabled)
+        }
         action("Quit Mac Bluetooth Proxy", #selector(quit), key: "q")
     }
 
@@ -125,6 +130,23 @@ final class StatusMenu: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func openLog() {
         NSWorkspace.shared.open(logURL)
+    }
+
+    private static let launchAgentURL = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
+        .appendingPathComponent("LaunchAgents/local.macbluetoothproxy.plist")
+
+    @objc private func toggleLoginItem() {
+        do {
+            if SMAppService.mainApp.status == .enabled {
+                try SMAppService.mainApp.unregister()
+                Log.info("Start at login: off")
+            } else {
+                try SMAppService.mainApp.register()
+                Log.info("Start at login: on")
+            }
+        } catch {
+            Log.info("Could not change the login item: \(error.localizedDescription)")
+        }
     }
 
     @objc private func quit() {

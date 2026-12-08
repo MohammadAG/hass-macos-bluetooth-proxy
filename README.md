@@ -47,6 +47,8 @@ client is connected). The menu shows:
 - **Allow Device Connections** and **Allow Active Scanning**, which take effect at once (Home
   Assistant is disconnected and reconnects by itself) and are saved to the config file;
 - **Copy Encryption Key**, **Open Config File**, **Open Log**;
+- **Start at Login**, when the app was not installed by `install.sh` (which sets up its own
+  LaunchAgent);
 - **Quit**. After quitting, the proxy stays off until the next login; open the app from
   `~/Applications` to start it sooner. launchd only restarts it after a crash.
 
@@ -113,6 +115,16 @@ from a terminal and is enough to test the API with `aioesphomeapi`:
 ```bash
 .build/release/MacBluetoothProxy --simulate --config /path/to/test-config.json
 ```
+
+### Releases
+
+`./release.sh` builds a universal app, signs it with a Developer ID certificate and the hardened
+runtime, notarizes it and writes `build/MacBluetoothProxy-<version>.zip`. It needs a "Developer ID
+Application" certificate in the keychain and notarization credentials saved once with
+`xcrun notarytool store-credentials MacBluetoothProxy`.
+
+A downloaded release is run by moving the app to `/Applications`, opening it and choosing
+**Start at Login** from its menu.
 
 Source layout (`Sources/MacBluetoothProxy`):
 
