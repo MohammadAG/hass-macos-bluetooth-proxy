@@ -52,6 +52,16 @@ client is connected). The menu shows:
 
 `--headless` runs without the menu bar item.
 
+## Tested with
+
+Connections through the proxy have been tested from Home Assistant with:
+
+- Acaia Lunar (scale)
+- Edifier M60 (speakers)
+- La Marzocco Linea Micra (espresso machine)
+
+Other devices should work but have not been tried. Reports for more devices are welcome.
+
 ## Config
 
 Created on first run with a random encryption key.
